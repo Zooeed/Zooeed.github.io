@@ -1,0 +1,10 @@
+# 仓库里只保留构建产物（site/dist 同步到仓库根目录）
+# 源码、构建工具与本地缓存一律不上传
+site/
+.vscode/
+node_modules/
+
+# 噪声
+*.log
+.DS_Store
+Thumbs.db

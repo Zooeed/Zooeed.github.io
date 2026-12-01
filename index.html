@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <link rel="stylesheet" href="/cesium/Widgets/widgets.css">
+    <script src="/cesium/Cesium.js"></script>
+
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Zooeed · 三维地理信息可视化</title>
+    <meta
+      name="description"
+      content="Zooeed —— 三维地理信息可视化。用 Cesium 与 WebGL 把卫星轨道、航空航线、雷达电磁场与天线方向图放进可交互的三维地球，另有 15 个可实时运行的效果实验。"
+    />
+    <meta name="author" content="Zooeed" />
+    <meta name="theme-color" content="#03060e" />
+    <meta property="og:title" content="Zooeed · 三维地理信息可视化" />
+    <meta
+      property="og:description"
+      content="卫星轨道、航空航线、雷达干扰、天线方向图 —— 四个可以直接在浏览器里体验的三维场景，以及一个实时效果实验室。"
+    />
+    <meta property="og:type" content="website" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23070d1a'/%3E%3Ccircle cx='32' cy='32' r='9' fill='%2359d7ff'/%3E%3Cellipse cx='32' cy='32' rx='24' ry='8.5' fill='none' stroke='%237b61ff' stroke-width='2.5' transform='rotate(-28 32 32)'/%3E%3C/svg%3E"
+    />
+    <script>
+      // Cesium 的 Workers、Assets 由 vite-plugin-cesium 复制到 /cesium/，构建产物靠这个全局变量定位资源。
+      window.CESIUM_BASE_URL = '/cesium/';
+    </script>
+    <script type="module" crossorigin src="/assets/main-CwEqWhK-.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/widgets-BKeg0TS4.js">
+    <link rel="stylesheet" crossorigin href="/assets/widgets-B9DDZdqH.css">
+    <link rel="stylesheet" crossorigin href="/assets/main-COOnbTKa.css">
+  </head>
+  <body class="is-loading">
+    <div id="cesiumContainer" aria-hidden="true"></div>
+    <div id="stage-shield" class="stage-shield" aria-hidden="true"></div>
+
+    <div class="atmosphere" aria-hidden="true"></div>
+    <div class="grain" aria-hidden="true"></div>
+    <div class="scanlines" aria-hidden="true"></div>
+    <div id="spotlight" class="spotlight" aria-hidden="true"></div>
+
+    <div class="frame" aria-hidden="true">
+      <span class="corner corner--tl"></span>
+      <span class="corner corner--tr"></span>
+      <span class="corner corner--bl"></span>
+      <span class="corner corner--br"></span>
+      <span class="frame-tag frame-tag--top">ZOOEED / VISUAL LAB</span>
+      <span class="frame-tag frame-tag--bottom">CESIUM · WEBGL</span>
+    </div>
+
+    <header class="topbar">
+      <a class="brand" href="#intro" aria-label="Zooeed 首页">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 40 40" role="presentation">
+            <circle cx="20" cy="20" r="6.5" fill="currentColor" />
+            <ellipse
+              cx="20"
+              cy="20"
+              rx="18"
+              ry="6"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.4"
+              transform="rotate(-28 20 20)"
+              opacity="0.85"
+            />
+            <ellipse
+              cx="20"
+              cy="20"
+              rx="18"
+              ry="6"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.4"
+              transform="rotate(62 20 20)"
+              opacity="0.4"
+            />
+          </svg>
+        </span>
+        <span class="brand-text">
+          <strong>ZOOEED</strong>
+          <small>三维地理信息可视化</small>
+        </span>
+      </a>
+
+      <nav class="topnav" aria-label="章节导航">
+        <a href="#about">关于</a>
+        <a href="#orbit"><em>01</em>轨道</a>
+        <a href="#flight"><em>02</em>航线</a>
+        <a href="#radar"><em>03</em>雷达</a>
+        <a href="#lobe"><em>04</em>方向图</a>
+        <a href="#works"><em>05</em>作品</a>
+        <a href="#contact">联系</a>
+      </nav>
+
+      <div class="topbar-end">
+        <span class="status"><i aria-hidden="true"></i>OPEN FOR WORK</span>
+        <a class="ghost-link ghost-link--wechat" href="#contact">
+          微信 <b>Zooeed</b>
+        </a>
+      </div>
+    </header>
+
+    <nav class="rail" aria-label="章节索引">
+      <a href="#intro" data-rail="intro"><i aria-hidden="true"></i><span>序章</span></a>
+      <a href="#about" data-rail="about"><i aria-hidden="true"></i><span>关于 / 能力</span></a>
+      <a href="#orbit" data-rail="orbit"><i aria-hidden="true"></i><span>01 卫星轨道</span></a>
+      <a href="#flight" data-rail="flight"><i aria-hidden="true"></i><span>02 航线飞行</span></a>
+      <a href="#radar" data-rail="radar"><i aria-hidden="true"></i><span>03 雷达扫描</span></a>
+      <a href="#lobe" data-rail="lobe"><i aria-hidden="true"></i><span>04 天线方向图</span></a>
+      <a href="#works" data-rail="works"><i aria-hidden="true"></i><span>05 作品索引</span></a>
+      <a href="#contact" data-rail="contact"><i aria-hidden="true"></i><span>联系</span></a>
+      <span class="rail-track" aria-hidden="true"><b id="rail-progress"></b></span>
+    </nav>
+
+    <main id="story">
+      <section class="chapter chapter--hero" id="intro" data-scene="intro" aria-labelledby="intro-title">
+        <div class="hero">
+          <p class="hero-badge" data-reveal>
+            <i aria-hidden="true"></i>OPEN FOR WORK · 三维可视化 / 数字孪生
+          </p>
+          <h1 id="intro-title" data-reveal>
+            <span class="line line--name">Zooeed</span>
+            <span class="line line--grad">把地球装进浏览器</span>
+          </h1>
+          <p class="hero-role" data-reveal>三维地理信息可视化 · Cesium / WebGL / GLSL</p>
+          <p class="lede" data-reveal>
+            用 Cesium 与 WebGL 把卫星轨道、航空航线、雷达电磁场和天线方向图，做成能拖动、能飞行的三维场景。全部画面实时渲染，源码可以直接在浏览器里跑起来。
+          </p>
+          <div class="hero-actions" data-reveal>
+            <a class="btn btn--primary" href="#works">查看代表作品 <span aria-hidden="true">→</span></a>
+            <a class="btn btn--ghost" href="#contact">微信 · Zooeed</a>
+            <a class="btn btn--ghost" href="/effects/">效果实验室 <span aria-hidden="true">↗</span></a>
+          </div>
+          <dl class="hero-stats" data-reveal>
+            <div><dt>04</dt><dd>互动场景</dd></div>
+            <div><dt>15</dt><dd>实验室效果</dd></div>
+            <div><dt>30</dt><dd>轨道卫星</dd></div>
+            <div><dt>2 592</dt><dd>方向图采样</dd></div>
+          </dl>
+        </div>
+
+        <p class="hero-coord" aria-hidden="true">
+          <span>31.2304° N</span>
+          <span>121.4737° E</span>
+        </p>
+
+        <div class="scroll-hint" aria-hidden="true">
+          <span>SCROLL</span>
+          <i></i>
+        </div>
+      </section>
+
+      <section class="chapter chapter--about" id="about" data-scene="about" aria-labelledby="about-title">
+        <div class="about">
+          <header class="section-head" data-reveal>
+            <p class="chapter-index"><span>关于</span> / PROFILE</p>
+            <h2 id="about-title">做能跑起来的三维<em>REAL-TIME GEOSPATIAL</em></h2>
+            <p class="section-lede">
+              我关心的不是把模型摆进场景，而是让几何、材质和数据在每一帧里都算得动、读得懂。下面这些能力，都能在左侧的场景里直接验证。
+            </p>
+          </header>
+
+          <div class="about-grid">
+            <div class="about-bio" data-reveal>
+              <p>
+                日常工作是三维地理信息可视化：把轨道、航迹、电磁波这类抽象数据，翻译成可以旋转、缩放、逐帧变化的三维画面。工具以
+                <b>CesiumJS</b> 为主，需要更细的控制时直接写 <b>WebGL2</b> 着色器与自定义
+                <b>Primitive / DrawCommand</b>，绕开封装层去拿每一帧的性能。
+              </p>
+              <p>
+                这个站点本身就是作品集的一部分：四个场景共用一个三维地球，滚动时相机按章节飞行；效果实验室里的
+                15 个效果各自独立打包、独立运行，用来验证一个想法到底能不能在 60fps 里成立。
+              </p>
+              <ul class="about-facts">
+                <li><b>04</b><span>可交互三维场景，共用同一个地球与一套相机叙事</span></li>
+                <li><b>15</b><span>独立打包的实验室效果，全部逐帧实时运行</span></li>
+                <li><b>60 fps</b><span>是设计约束：几何只建一次，剩下的交给 uniform 与着色器</span></li>
+              </ul>
+            </div>
+
+            <div class="skill-grid" data-reveal>
+              <article class="skill-group">
+                <h3>三维引擎</h3>
+                <ul>
+                  <li>CesiumJS</li>
+                  <li>Three.js</li>
+                  <li>自定义 Primitive</li>
+                  <li>DrawCommand</li>
+                </ul>
+              </article>
+              <article class="skill-group">
+                <h3>图形与着色器</h3>
+                <ul>
+                  <li>WebGL2</li>
+                  <li>GLSL</li>
+                  <li>CustomShader</li>
+                  <li>后处理 / 粒子</li>
+                </ul>
+              </article>
+              <article class="skill-group">
+                <h3>空间数据</h3>
+                <ul>
+                  <li>3D Tiles / 倾斜摄影</li>
+                  <li>DEM 地形</li>
+                  <li>GeoJSON / CZML</li>
+                  <li>轨道与坐标解算</li>
+                </ul>
+              </article>
+              <article class="skill-group">
+                <h3>前端工程</h3>
+                <ul>
+                  <li>TypeScript</li>
+                  <li>Vite / esbuild</li>
+                  <li>Vue / React</li>
+                  <li>可视化性能调优</li>
+                </ul>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="chapter chapter--left" id="orbit" data-scene="orbit" aria-labelledby="orbit-title">
+        <div class="chapter-panel" data-reveal>
+          <p class="chapter-index"><span>01</span> / 04</p>
+          <h2 id="orbit-title">卫星星座<em>ORBITAL SHELLS</em></h2>
+          <p class="chapter-text">
+            轨道不是画出来的曲线，而是由半长轴、倾角与升交点赤经实时求值的结果。30 颗卫星分布在 6 个轨道面上，轨道环、星下点与星体位置同步更新。
+          </p>
+          <ul class="metrics">
+            <li><b>30</b><span>卫星</span></li>
+            <li><b>6</b><span>轨道面</span></li>
+            <li><b>780–20 200</b><span>km 高度</span></li>
+          </ul>
+          <ul class="chips"><li>解析轨道</li><li>星下点轨迹</li><li>CallbackProperty</li></ul>
+        </div>
+      </section>
+
+      <section class="chapter chapter--right" id="flight" data-scene="flight" aria-labelledby="flight-title">
+        <div class="chapter-panel" data-reveal>
+          <p class="chapter-index"><span>02</span> / 04</p>
+          <h2 id="flight-title">航线飞行<em>GREAT-CIRCLE FLIGHT</em></h2>
+          <p class="chapter-text">
+            从 PEK 到 SHA 的大圆航线被抬升成一道弧。飞机模型沿弧运动，姿态由速度矢量求出；尾迹取自同一组采样点，所以永远贴合航路。
+          </p>
+          <ul class="metrics">
+            <li><b>1 067</b><span>km 大圆距离</span></li>
+            <li><b>2</b><span>机场</span></li>
+            <li><b>60</b><span>fps 姿态解算</span></li>
+          </ul>
+          <ul class="chips"><li>大圆航线</li><li>GLB 姿态</li><li>辉光尾迹</li></ul>
+        </div>
+      </section>
+
+      <section class="chapter chapter--left" id="radar" data-scene="radar" aria-labelledby="radar-title">
+        <div class="chapter-panel" data-reveal>
+          <p class="chapter-index"><span>03</span> / 04</p>
+          <h2 id="radar-title">雷达扫描<em>RADAR SWEEP 3D</em></h2>
+          <p class="chapter-text">
+            方向图、扫掠扇面、距离环与波束锥体全部由自定义 DrawCommand 绘制，几何只建一次；干扰源在三维方向图上压出零陷，扫描拖尾跟着变暗、变慢，扫到目标时对外抛出事件。
+          </p>
+          <ul class="metrics">
+            <li><b>300</b><span>km 探测半径</span></li>
+            <li><b>4</b><span>绘制通道</span></li>
+            <li><b>3</b><span>干扰源</span></li>
+          </ul>
+          <ul class="chips"><li>DrawCommand</li><li>三维方向图</li><li>实时零陷</li></ul>
+        </div>
+      </section>
+
+      <section class="chapter chapter--right" id="lobe" data-scene="lobe" aria-labelledby="lobe-title">
+        <div class="chapter-panel" data-reveal>
+          <p class="chapter-index"><span>04</span> / 04</p>
+          <h2 id="lobe-title">天线方向图<em>3D RADIATION LOBE</em></h2>
+          <p class="chapter-text">
+            把方向图函数采样到球面：2 592 个点按增益着色，半径随增益伸缩；等俯仰环与等方位线勾出包络，主瓣指向 35° 仰角。
+          </p>
+          <ul class="metrics">
+            <li><b>2 592</b><span>球面采样</span></li>
+            <li><b>35°</b><span>主瓣仰角</span></li>
+            <li><b>120</b><span>km 包络半径</span></li>
+          </ul>
+          <ul class="chips"><li>球坐标采样</li><li>点云全息</li><li>增益映射</li></ul>
+        </div>
+      </section>
+
+      <section class="chapter chapter--works" id="works" data-scene="works" aria-labelledby="works-title">
+        <div class="works">
+          <header class="section-head" data-reveal>
+            <p class="chapter-index"><span>05</span> / SELECTED WORKS</p>
+            <h2 id="works-title">作品索引<em>SELECTED WORKS</em></h2>
+            <p class="section-lede">四个能在本页直接体验的三维场景，外加一个把想法快速跑起来的实时效果实验室。点击卡片回到对应场景。</p>
+          </header>
+
+          <div class="cards">
+            <a class="card" href="#radar" data-reveal>
+              <span class="card-no">01</span>
+              <span class="card-visual viz viz--radar" aria-hidden="true"><i></i></span>
+              <h3>三维雷达扫描与干扰场</h3>
+              <p>DrawCommand 绘制方向图、扫掠扇面与波束锥体，干扰实时形成零陷，命中目标抛出钩子事件。</p>
+              <ul class="chips"><li>Cesium</li><li>DrawCommand</li><li>GLSL</li></ul>
+              <span class="card-cta">进入场景 <i aria-hidden="true">→</i></span>
+            </a>
+
+            <a class="card" href="#orbit" data-reveal>
+              <span class="card-no">02</span>
+              <span class="card-visual viz viz--orbit" aria-hidden="true"><i></i></span>
+              <h3>卫星星座与星下点</h3>
+              <p>由轨道六根数解析求值，多轨道面星座、星下点轨迹与星间几何关系在一个场景里完成。</p>
+              <ul class="chips"><li>轨道力学</li><li>星座仿真</li><li>实体系统</li></ul>
+              <span class="card-cta">进入场景 <i aria-hidden="true">→</i></span>
+            </a>
+
+            <a class="card" href="#flight" data-reveal>
+              <span class="card-no">03</span>
+              <span class="card-visual viz viz--flight" aria-hidden="true"><i></i></span>
+              <h3>航线飞行与尾迹</h3>
+              <p>大圆航线、GLB 模型姿态解算与运动学尾迹，用同一条采样弧线串起飞行全过程。</p>
+              <ul class="chips"><li>大圆插值</li><li>速度定向</li><li>辉光材质</li></ul>
+              <span class="card-cta">进入场景 <i aria-hidden="true">→</i></span>
+            </a>
+
+            <a class="card" href="#lobe" data-reveal>
+              <span class="card-no">04</span>
+              <span class="card-visual viz viz--lobe" aria-hidden="true"><i></i></span>
+              <h3>三维天线方向图</h3>
+              <p>方向图函数采样为球面点云，按增益映射尺寸与透明度，叠加经纬环形成可读的三维包络。</p>
+              <ul class="chips"><li>球坐标</li><li>点云</li><li>增益映射</li></ul>
+              <span class="card-cta">进入场景 <i aria-hidden="true">→</i></span>
+            </a>
+          </div>
+
+          <a class="lab-banner" href="/effects/" data-reveal>
+            <span class="lab-banner-copy">
+              <b>效果实验室</b>
+              <span>15 个独立打包、可实时运行的三维效果：脉冲定位、流光飞线、粒子上升流、全息后处理、体渲染……每个都能单独打开，也能在页面里逐个切换。</span>
+            </span>
+            <span class="lab-banner-side">
+              <b>15</b>
+              <small>effects</small>
+              <i aria-hidden="true">↗</i>
+            </span>
+          </a>
+
+          <ul class="lab-list" data-reveal>
+            <li><span>三维风场粒子</span><b>Cesium · GPGPU</b><em>实验中</em></li>
+            <li><span>地形选址分析</span><b>Mapbox GL · 高程采样</b><em>实验中</em></li>
+            <li><span>3D Tiles 加载方案对比</span><b>Cesium · Three.js</b><em>实验中</em></li>
+            <li><span>WebGPU 流场粒子避让</span><b>WebGPU · 3D Tiles</b><em>实验中</em></li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="chapter chapter--contact" id="contact" data-scene="contact" aria-labelledby="contact-title">
+        <div class="contact">
+          <header class="section-head" data-reveal>
+            <p class="chapter-index"><span>06</span> / CONTACT</p>
+            <h2 id="contact-title">聊聊三维可视化<em>GET IN TOUCH</em></h2>
+            <p class="section-lede">
+              不管是三维场景的方案、Cesium 的性能瓶颈，还是想找人把一个想法做成能跑的原型，都可以直接找我。加微信请注明来意。
+            </p>
+          </header>
+
+          <div class="contact-grid">
+            <article class="contact-card contact-card--wechat" data-reveal>
+              <p class="contact-label">WECHAT · 微信</p>
+              <p class="wechat-id">Zooeed</p>
+              <p class="contact-note">微信号与昵称同名，搜 <b>Zooeed</b> 即可添加。</p>
+              <button id="wechat-copy" class="btn btn--primary" type="button" data-copy="Zooeed">
+                复制微信号
+              </button>
+              <figure class="wechat-qr" id="wechat-qr-frame" hidden>
+                <img id="wechat-qr" alt="Zooeed 的微信二维码" decoding="async" />
+                <figcaption>打开微信扫一扫</figcaption>
+              </figure>
+            </article>
+
+            <article class="contact-card" data-reveal>
+              <p class="contact-label">GITHUB</p>
+              <p class="contact-value">github.com/Zooeed</p>
+              <p class="contact-note">源码、构建脚本与这个站点的全部效果实现都在这里。</p>
+              <a class="btn btn--ghost" href="https://github.com/Zooeed" target="_blank" rel="noreferrer noopener">
+                打开 GitHub <span aria-hidden="true">↗</span>
+              </a>
+            </article>
+
+            <article class="contact-card" data-reveal>
+              <p class="contact-label">LIVE LAB</p>
+              <p class="contact-value">效果实验室</p>
+              <p class="contact-note">15 个三维效果逐个实时运行，是最快看到渲染和交互水平的地方。</p>
+              <a class="btn btn--ghost" href="/effects/">进入实验室 <span aria-hidden="true">→</span></a>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="chapter chapter--outro" id="outro" data-scene="outro" aria-labelledby="outro-title">
+        <div class="outro">
+          <p class="kicker" data-reveal>END OF TRANSMISSION</p>
+          <h2 id="outro-title" data-reveal>下一维<em>见</em></h2>
+          <p class="outro-text" data-reveal>
+            如果你也在做地球、轨道或电磁波的可视化，欢迎交流。微信 <b>Zooeed</b>，或者从 GitHub 直接找我。
+          </p>
+          <div class="outro-actions" data-reveal>
+            <a class="btn btn--primary" href="#contact">微信 · Zooeed <span aria-hidden="true">→</span></a>
+            <a class="btn btn--ghost" href="https://github.com/Zooeed" target="_blank" rel="noreferrer noopener">
+              GitHub <span aria-hidden="true">↗</span>
+            </a>
+            <button class="btn btn--ghost" id="back-to-top" type="button">回到顶部</button>
+          </div>
+          <footer class="outro-footer" data-reveal>
+            © 2026 Zooeed · Built with CesiumJS · 底图 © Natural Earth II / OpenStreetMap contributors / CARTO
+          </footer>
+        </div>
+      </section>
+    </main>
+
+    <aside class="telemetry" aria-hidden="true">
+      <div class="tlm-head"><span>TELEMETRY</span><i></i></div>
+      <dl>
+        <div><dt>LAT</dt><dd id="tlm-lat">--.--°</dd></div>
+        <div><dt>LON</dt><dd id="tlm-lon">--.--°</dd></div>
+        <div><dt>ALT</dt><dd id="tlm-alt">-- km</dd></div>
+        <div><dt>FPS</dt><dd id="tlm-fps">--</dd></div>
+      </dl>
+      <p id="tlm-mode">MODE · CINEMATIC</p>
+    </aside>
+
+    <div class="dock">
+      <button id="explore-toggle" class="dock-btn" type="button" aria-pressed="false">
+        <span class="dock-dot" aria-hidden="true"></span><span class="dock-label">自由探索</span>
+      </button>
+      <button id="fullscreen-toggle" class="dock-btn" type="button" aria-label="切换全屏">
+        <span class="dock-icon" aria-hidden="true">⛶</span><span class="dock-label">全屏</span>
+      </button>
+      <button id="to-top" class="dock-btn" type="button" aria-label="回到顶部">
+        <span class="dock-icon" aria-hidden="true">↑</span><span class="dock-label">顶部</span>
+      </button>
+    </div>
+
+    <div id="cesium-credits" class="credits" aria-label="地图与引擎版权"></div>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <div id="boot" class="boot" role="status" aria-live="polite">
+      <div class="boot-inner">
+        <p class="boot-mark">ZOOEED<em>//</em>GEOSPATIAL</p>
+        <div class="boot-bar"><span id="boot-fill"></span></div>
+        <div class="boot-row">
+          <span id="boot-label">初始化三维引擎</span>
+          <span id="boot-pct">00%</span>
+        </div>
+        <ul class="boot-log" id="boot-log"></ul>
+      </div>
+    </div>
+
+    <noscript>
+      <p class="noscript">需要启用 JavaScript 才能进入三维地球。</p>
+    </noscript>
+
+  </body>
+</html>

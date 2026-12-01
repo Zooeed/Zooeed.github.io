@@ -1,0 +1,84 @@
+{
+  "generatedAt": "2026-12-01T11:20:24.242Z",
+  "mode": "prod",
+  "obfuscated": true,
+  "format": "esm",
+  "sourceMaps": false,
+  "effects": {
+    "bar-extrude": {
+      "id": "bar-extrude",
+      "bytes": 36184,
+      "sha256": "28ef8e2510bd71b5"
+    },
+    "bloom-scan": {
+      "id": "bloom-scan",
+      "bytes": 53255,
+      "sha256": "efa8942861953c87"
+    },
+    "clip-scan": {
+      "id": "clip-scan",
+      "bytes": 54882,
+      "sha256": "4d64d83c35cfb033"
+    },
+    "flight-track": {
+      "id": "flight-track",
+      "bytes": 62279,
+      "sha256": "0ec29265c89f4a47"
+    },
+    "flow-line": {
+      "id": "flow-line",
+      "bytes": 43548,
+      "sha256": "96cf33ac67ed0d50"
+    },
+    "gradient-wall": {
+      "id": "gradient-wall",
+      "bytes": 47300,
+      "sha256": "2e474ccb198c5469"
+    },
+    "heatmap": {
+      "id": "heatmap",
+      "bytes": 48382,
+      "sha256": "3220ad9078a9907f"
+    },
+    "jammed-lobe": {
+      "id": "jammed-lobe",
+      "bytes": 69487,
+      "sha256": "5a801358a81fa574"
+    },
+    "model-patrol": {
+      "id": "model-patrol",
+      "bytes": 56585,
+      "sha256": "86b172e4bdfee1e0"
+    },
+    "particle-rain": {
+      "id": "particle-rain",
+      "bytes": 47115,
+      "sha256": "c4b5fc10b265e301"
+    },
+    "pulse-point": {
+      "id": "pulse-point",
+      "bytes": 35524,
+      "sha256": "5b09ff3fa75db460"
+    },
+    "radar-scan": {
+      "id": "radar-scan",
+      "bytes": 217439,
+      "sha256": "9e5ecae2b481f400"
+    },
+    "ripple-circle": {
+      "id": "ripple-circle",
+      "bytes": 43460,
+      "sha256": "24450de6447f7bd5"
+    },
+    "satellite-orbit": {
+      "id": "satellite-orbit",
+      "bytes": 50722,
+      "sha256": "c10af5c075c4dc7d"
+    },
+    "water-surface": {
+      "id": "water-surface",
+      "bytes": 45944,
+      "sha256": "c05e16db47cc2771"
+    }
+  }
+}
