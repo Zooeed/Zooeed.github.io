@@ -4,6 +4,12 @@ site/
 .vscode/
 node_modules/
 
+# 本地工具链缓存 / 截图 / 临时脚本（不要提交）
+.chrome-profile/
+.tmp/
+.artifacts/
+site/.artifacts/
+
 # 噪声
 *.log
 .DS_Store
