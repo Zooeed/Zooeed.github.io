@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-02T07:47:37.588Z",
+  "generatedAt": "2026-12-02T08:41:33.185Z",
   "mode": "prod",
   "obfuscated": true,
   "format": "esm",
@@ -7,83 +7,88 @@
   "effects": {
     "bar-extrude": {
       "id": "bar-extrude",
-      "bytes": 35173,
-      "sha256": "a67e54b375b31370"
+      "bytes": 31890,
+      "sha256": "60b502bdc8e4fa8b"
     },
     "bloom-scan": {
       "id": "bloom-scan",
-      "bytes": 48892,
-      "sha256": "262119fee842b730"
+      "bytes": 48845,
+      "sha256": "8a68ac78207cfdd9"
     },
     "clip-scan": {
       "id": "clip-scan",
-      "bytes": 51268,
-      "sha256": "508aea7ee7e09b09"
+      "bytes": 56025,
+      "sha256": "3fadb97e28548866"
     },
     "flight-track": {
       "id": "flight-track",
-      "bytes": 61590,
-      "sha256": "e767838c14062bc2"
+      "bytes": 60549,
+      "sha256": "72c8ff31491224e3"
     },
     "flow-line": {
       "id": "flow-line",
-      "bytes": 48683,
-      "sha256": "9cf2176614dd26f9"
+      "bytes": 48396,
+      "sha256": "97a363b89dab9d1a"
     },
     "gradient-wall": {
       "id": "gradient-wall",
-      "bytes": 43218,
-      "sha256": "92535d60bd91fc88"
+      "bytes": 40778,
+      "sha256": "d35e20f91b1d306d"
     },
     "heatmap": {
       "id": "heatmap",
-      "bytes": 45489,
-      "sha256": "75f476080c384e86"
+      "bytes": 47292,
+      "sha256": "06871c79decbfe85"
     },
     "jammed-lobe": {
       "id": "jammed-lobe",
-      "bytes": 70974,
-      "sha256": "10bf8569a10dde06"
+      "bytes": 74561,
+      "sha256": "b4443c1ffc196944"
     },
     "lbm-cfd": {
       "id": "lbm-cfd",
-      "bytes": 411501,
-      "sha256": "06a5939bde1e8bb0"
+      "bytes": 370330,
+      "sha256": "75d6a0cc8411313b"
+    },
+    "model-explode": {
+      "id": "model-explode",
+      "bytes": 294762,
+      "sha256": "b69657f304aed843"
     },
     "model-patrol": {
       "id": "model-patrol",
-      "bytes": 57035,
-      "sha256": "d232734b24224d4b"
+      "bytes": 61366,
+      "sha256": "fb6055ff09223ab6"
     },
     "particle-rain": {
       "id": "particle-rain",
-      "bytes": 40865,
-      "sha256": "4701e3db2a0cbf10"
+      "bytes": 49782,
+      "sha256": "4712e02638214c5f"
     },
     "pulse-point": {
       "id": "pulse-point",
-      "bytes": 46645,
-      "sha256": "6e7a4d1b311bfa14"
+      "bytes": 35665,
+      "sha256": "4e90d9e9e3fa7ec3"
     },
     "radar-scan": {
       "id": "radar-scan",
-      "bytes": 229541,
-      "sha256": "52154e0c81af14c7"
+      "bytes": 229047,
+      "sha256": "db6172c473266c43"
     },
     "ripple-circle": {
       "id": "ripple-circle",
-      "bytes": 45669,
-      "sha256": "57601d9eb27dcb13"
+      "bytes": 45346,
+      "sha256": "5e8eef9ab00af5a6"
     },
     "satellite-orbit": {
       "id": "satellite-orbit",
-      "bytes": 45185,
-      "sha256": "4e3a8641c905c8e2"
+      "bytes": 45067,
+      "sha256": "9a7ca0945fe026b1"
     },
     "water-surface": {
       "id": "water-surface",
-      "bytes": 40919,
-      "sha256": "eac5e27213fb5a8d"
+      "bytes": 39466,
+      "sha256": "8836a94b31ba575e"
     }
   }
 }
